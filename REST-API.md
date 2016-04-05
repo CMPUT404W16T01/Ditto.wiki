@@ -162,7 +162,7 @@ Returns a single post and it's comments
 
 Returns a single posts' comments
 
-'''json
+```json
 {
     "size": 10,
     "comments": [
@@ -174,8 +174,8 @@ Returns a single posts' comments
                 "url": "http://ditto-test.herokuapp.com/api/author/8e53c628-96d6-4c72-92f7-369e80e3d75a",
                 "github": "http://github.com/ "
             },
-            "comment": "<p><img src=\"http://www.catgifpage.com/gifs/310.gif\" alt=\"\" /></p>\n",
-            "contentType": "text/x-markdown",
+            "comment": "Interesting article!",
+            "contentType": "text/plain",
             "id": "348683b7-8aa4-4a4b-9bd2-363aae1dbd49",
             "published": "2016-04-05T00:04:57.035505Z"
         },
@@ -197,14 +197,133 @@ Returns a single posts' comments
     "count": 2
 }
 ```
+###Authors:
 
-###Implemented with sample link to production api:
-* All posts on server: [/api/posts/](http://ditto-test.herokuapp.com/api/posts/)
-* Posts made by {author_id}: [/api/author/{author_id}/posts/](http://ditto-test.herokuapp.com/api/author/fb8cff3a-f876-44f7-af71-b2e6a042814f/posts/)
-* Single post: [/api/posts/{post_id}/](http://ditto-test.herokuapp.com/api/posts/1c2f267d-4f0b-4aa2-9dc6-8ade3c68b44c/)
-* Comments for {post_id}: [/api/posts/{post_id}/comments](http://ditto-test.herokuapp.com/api/posts/1c2f267d-4f0b-4aa2-9dc6-8ade3c68b44c/comments/)
-* To make friend request /api/friendrequest
+####/author and /authors
+Returns a list of all authors on the server
 
-###To Be Implemented:
-* Posts visible to current user: /api/author/posts
-* All friends author_ids of {author_id}: /api/friends/{author_id}
+```json
+{
+    "authors": [
+        {
+            "id": "f28ac645-5a79-4ffb-8727-a12e220d92ad",
+            "host": "http://ditto-test.herokuapp.com/",
+            "displayName": "Brandon Smolley",
+            "url": "http://ditto-test.herokuapp.com/api/author/f28ac645-5a79-4ffb-8727-a12e220d92ad"
+        },
+        {
+            "id": "055641d0-247a-4b72-abe0-2c0085de0cc0",
+            "host": "http://ditto-test.herokuapp.com/",
+            "displayName": "Michael Stensby",
+            "url": "http://ditto-test.herokuapp.com/api/author/055641d0-247a-4b72-abe0-2c0085de0cc0"
+        },
+        {
+            "id": "28794b69-5cbf-4549-9d59-61bcd6a602fe",
+            "host": "http://ditto-test.herokuapp.com/",
+            "displayName": "JustA Friend",
+            "url": "http://ditto-test.herokuapp.com/api/author/28794b69-5cbf-4549-9d59-61bcd6a602fe"
+        },
+        {
+            "id": "964c988c-3446-42c4-9daa-fb63cc03f8fc",
+            "host": "http://ditto-test.herokuapp.com/",
+            "displayName": "FriendOf Friend",
+            "url": "http://ditto-test.herokuapp.com/api/author/964c988c-3446-42c4-9daa-fb63cc03f8fc"
+        },
+        {
+            "id": "8e53c628-96d6-4c72-92f7-369e80e3d75a",
+            "host": "http://ditto-test.herokuapp.com/",
+            "displayName": "Randy Wong",
+            "url": "http://ditto-test.herokuapp.com/api/author/8e53c628-96d6-4c72-92f7-369e80e3d75a"
+        }
+    ]
+}
+```
+
+####/author/{author_id}
+Returns the specified authors profile
+```json
+{
+    "id": "f28ac645-5a79-4ffb-8727-a12e220d92ad",
+    "host": "http://ditto-test.herokuapp.com/",
+    "displayName": "Brandon Smolley",
+    "url": "http://ditto-test.herokuapp.com/api/author/f28ac645-5a79-4ffb-8727-a12e220d92ad",
+    "github": " ",
+    "bio": " ",
+    "friends": [
+        "8e53c628-96d6-4c72-92f7-369e80e3d75a",
+        "00014cd4-d94e-42e4-93d2-a9c3a467ee7b"
+    ]
+}
+```
+###Friends:
+
+####/friends/{author_id}
+
+Returns a list of uuid's of authors friends
+```json
+{
+    "authors": [
+        "f28ac645-5a79-4ffb-8727-a12e220d92ad"
+    ],
+    "query": "friends"
+}
+
+```
+
+####/friends/{author_id1}/{author_id2}
+
+Returns status of two author_ids (friends or not)
+```json
+{
+    "authors": [
+        "8e53c628-96d6-4c72-92f7-369e80e3d75a",
+        "f28ac645-5a79-4ffb-8727-a12e220d92ad"
+    ],
+    "friends": true,
+    "query": "friends"
+}
+```
+ ####POST to http://service/friends/{author_id}
+Returns authors from list who are friends
+
+```json
+{
+	"query":"friends",
+	"author":"<authorid>",
+	# Array of Author UUIDs
+	"authors": [
+	    "de305d54-75b4-431b-adb2-eb6b9e546013",
+		"ae345d54-75b4-431b-adb2-fb6b9e547891",
+  	]
+}
+```
+
+Returns:
+
+```json
+{
+    "author": "8e53c628-96d6-4c72-92f7-369e80e3d75a",
+    "authors": [],
+    "query": "friends"
+}
+```
+####/friendrequest
+
+POST to this api to send a friend request
+
+```json
+{
+	"query":"friendrequest",
+	"author": {
+		"id":"de305d54-75b4-431b-adb2-eb6b9e546013",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Greg Johnson"
+	},
+	"friend": {
+		"id":"de305d54-75b4-431b-adb2-eb6b9e637281",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Lara Croft",
+		"url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e"
+	}
+}
+```
