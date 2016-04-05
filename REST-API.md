@@ -131,9 +131,72 @@ Returns all author's posts visible to current authenticated user
 }
 ```
 
-/posts/{POST_ID}
+####/posts/{POST_ID}
 
-/posts/{post_id}/comments
+Returns a single post and it's comments
+
+```json
+{
+    "title": "PLEASE CLAP",
+    "source": "http://ditto-test.herokuapp.com/api/posts/b771997d-274a-4205-8d0c-1f0b4122edc9",
+    "origin": "http://ditto-test.herokuapp.com/api/posts/b771997d-274a-4205-8d0c-1f0b4122edc9",
+    "description": "JEB! Bush died for our sins",
+    "contentType": "text/x-markdown",
+    "content": "<p><img src=\"https://media.giphy.com/media/3o6gb36N0a66kt1fNu/giphy.gif\" alt=\"\" /></p>\n",
+    "author": {
+        "id": "8e53c628-96d6-4c72-92f7-369e80e3d75a",
+        "host": "http://ditto-test.herokuapp.com/",
+        "displayName": "Randy Wong",
+        "url": "http://ditto-test.herokuapp.com/api/author/8e53c628-96d6-4c72-92f7-369e80e3d75a",
+        "github": " itstristan",
+        "bio": " "
+    },
+    "comments": [],
+    "categories": "",
+    "published": "2016-04-05T00:06:59.317116Z",
+    "id": "b771997d-274a-4205-8d0c-1f0b4122edc9",
+    "visibility": "PUBLIC"
+}
+```
+####/posts/{post_id}/comments
+
+Returns a single posts' comments
+
+'''json
+{
+    "size": 10,
+    "comments": [
+        {
+            "author": {
+                "id": "8e53c628-96d6-4c72-92f7-369e80e3d75a",
+                "host": "ditto-test.herokuapp.com",
+                "displayName": "Randy Wong",
+                "url": "http://ditto-test.herokuapp.com/api/author/8e53c628-96d6-4c72-92f7-369e80e3d75a",
+                "github": "http://github.com/ "
+            },
+            "comment": "<p><img src=\"http://www.catgifpage.com/gifs/310.gif\" alt=\"\" /></p>\n",
+            "contentType": "text/x-markdown",
+            "id": "348683b7-8aa4-4a4b-9bd2-363aae1dbd49",
+            "published": "2016-04-05T00:04:57.035505Z"
+        },
+        {
+            "author": {
+                "id": "8e53c628-96d6-4c72-92f7-369e80e3d75a",
+                "host": "ditto-test.herokuapp.com",
+                "displayName": "Randy Wong",
+                "url": "http://ditto-test.herokuapp.com/api/author/8e53c628-96d6-4c72-92f7-369e80e3d75a",
+                "github": "http://github.com/ "
+            },
+            "comment": "Neural networks are really cool!",
+            "contentType": "text/plain",
+            "id": "06bbe121-4b41-4ef9-b008-963a15109e7f",
+            "published": "2016-04-05T00:04:16.164668Z"
+        }
+    ],
+    "query": "comments",
+    "count": 2
+}
+```
 
 ###Implemented with sample link to production api:
 * All posts on server: [/api/posts/](http://ditto-test.herokuapp.com/api/posts/)
